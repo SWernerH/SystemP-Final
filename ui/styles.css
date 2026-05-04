@@ -1,0 +1,395 @@
+/* ==========================================================================
+   Belize Public Holidays 2026 — Styles
+   Aesthetic: dark government-data product, Belize flag colours + gold.
+   Students: layout tokens follow the same pattern as the tourism project.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;600&display=swap');
+
+/* ---------- Design tokens ---------- */
+:root {
+  --bg:           #0d1b2a;
+  --surface:      #111f30;
+  --surface-alt:  #162638;
+  --border:       rgba(255,255,255,0.09);
+  --border-soft:  rgba(255,255,255,0.05);
+
+  --ink:          #f5efe6;
+  --ink-soft:     rgba(245,239,230,0.65);
+  --ink-mute:     rgba(245,239,230,0.35);
+
+  --blue:         #003F87;
+  --blue-light:   #1a5fb4;
+  --red:          #CE1126;
+  --green:        #1a7a3c;
+  --gold:         #c9a84c;
+  --gold-soft:    rgba(201,168,76,0.15);
+  --gold-border:  rgba(201,168,76,0.3);
+
+  --badge-yes-bg:     rgba(26,122,60,0.3);
+  --badge-yes-border: #1a7a3c;
+  --badge-yes-ink:    #6ee89a;
+  --badge-no-bg:      rgba(206,17,38,0.18);
+  --badge-no-border:  rgba(206,17,38,0.4);
+  --badge-no-ink:     #f08090;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.5);
+
+  --radius-sm: 6px;
+  --radius-md: 14px;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+button { font: inherit; cursor: pointer; border: none; background: none; }
+
+/* ---------- Page shell ---------- */
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  padding: 2rem 1.5rem 4rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* subtle radial glow from Belize flag colours */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 10%, rgba(0,63,135,0.3) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 40% at 85% 80%, rgba(26,122,60,0.2) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  position: relative; z-index: 1;
+  max-width: 900px;
+  margin: 0 auto 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.flag-strip {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 1.25rem;
+}
+
+.flag-strip span {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+}
+
+.f-blue  { background: var(--blue);  width: 64px; }
+.f-red   { background: var(--red);   width: 36px; }
+.f-green { background: var(--green); width: 36px; }
+.f-blue2 { background: var(--blue);  width: 64px; }
+
+.app-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  margin: 0 0 0.3rem;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.app-title .accent {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.app-subtitle {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-weight: 300;
+}
+
+/* ---------- Main layout ---------- */
+.app-main {
+  position: relative; z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ---------- Today card ---------- */
+.today-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.75rem 2rem;
+  background: linear-gradient(135deg, rgba(0,63,135,0.4), rgba(26,122,60,0.28));
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.today-icon {
+  font-size: 2.8rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.today-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--gold);
+  margin: 0 0 0.3rem;
+  font-weight: 700;
+}
+
+.today-msg {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.today-badge {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.today-badge.badge-yes {
+  background: var(--badge-yes-bg);
+  border: 1px solid var(--badge-yes-border);
+  color: var(--badge-yes-ink);
+}
+
+.today-badge.badge-no {
+  background: var(--badge-no-bg);
+  border: 1px solid var(--badge-no-border);
+  color: var(--badge-no-ink);
+}
+
+/* ---------- Next holiday banner ---------- */
+.next-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-sm);
+}
+
+.banner-right { margin-left: auto; text-align: right; }
+
+.banner-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  opacity: 0.75;
+  margin-bottom: 0.15rem;
+}
+
+.banner-value {
+  font-size: 0.98rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ---------- Status bar ---------- */
+.status-bar {
+  padding: 0.5rem 1rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-mute);
+}
+
+.status-bar.is-error {
+  background: rgba(206,17,38,0.12);
+  border-color: rgba(206,17,38,0.35);
+  color: #f08090;
+}
+
+/* ---------- Tabs ---------- */
+.tabs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--ink-mute);
+  font-size: 0.85rem;
+  font-family: var(--font-body);
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.tab:hover {
+  border-color: var(--gold-border);
+  color: var(--gold);
+}
+
+.tab.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg);
+  font-weight: 500;
+}
+
+/* ---------- Panels ---------- */
+.panel { display: none; }
+.panel.active { display: block; }
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: #ffffff;
+  margin: 0 0 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.panel-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold-border), transparent);
+}
+
+/* ---------- Holiday grid ---------- */
+.holiday-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 0.85rem;
+}
+
+.holiday-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.3rem;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.holiday-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-border);
+}
+
+.h-occasion {
+  font-weight: 500;
+  font-size: 0.98rem;
+  color: #ffffff;
+  margin-bottom: 0.4rem;
+}
+
+.h-date {
+  font-size: 0.83rem;
+  color: var(--gold);
+  font-family: var(--font-mono);
+}
+
+.h-day {
+  font-size: 0.75rem;
+  color: var(--ink-mute);
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+}
+
+/* ---------- Simple lists (occasions / dates / days) ---------- */
+.simple-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  counter-reset: listnum;
+}
+
+.simple-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.65rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  counter-increment: listnum;
+  transition: border-color 0.15s;
+}
+
+.simple-list li:hover {
+  border-color: var(--gold-border);
+}
+
+.simple-list li::before {
+  content: counter(listnum);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--gold);
+  opacity: 0.6;
+  min-width: 1.4rem;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ---------- Empty / loading states ---------- */
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--ink-mute);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+  position: relative; z-index: 1;
+  max-width: 900px;
+  margin: 3rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--ink-mute);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  body { padding: 1rem 0.75rem 3rem; }
+  .today-card { flex-direction: column; text-align: center; }
+  .next-banner { flex-direction: column; gap: 0.75rem; }
+  .banner-right { margin-left: 0; text-align: left; }
+  .holiday-grid { grid-template-columns: 1fr; }
+}

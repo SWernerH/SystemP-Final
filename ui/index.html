@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belize Public Holidays 2026</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="flag-strip">
+      <span class="f-blue"></span>
+      <span class="f-red"></span>
+      <span class="f-green"></span>
+      <span class="f-blue2"></span>
+    </div>
+    <h1 class="app-title">Belize <span class="accent">Public Holidays</span></h1>
+    <p class="app-subtitle">Official public &amp; bank holidays 2026 · Holidays Act, Chapter 289</p>
+  </header>
+
+  <main class="app-main">
+
+    <!-- TODAY STATUS CARD -->
+    <section class="today-card" aria-label="Today holiday status">
+      <div class="today-icon" data-role="today-icon">⏳</div>
+      <div class="today-body">
+        <h2 class="today-title" data-role="today-title">Checking today…</h2>
+        <p  class="today-msg"   data-role="today-msg"></p>
+        <span class="today-badge" data-role="today-badge"></span>
+      </div>
+    </section>
+
+    <!-- NEXT HOLIDAY BANNER -->
+    <div class="next-banner" aria-label="Next upcoming holiday">
+      <div>
+        <span class="banner-label">Next Holiday</span>
+        <strong class="banner-value" data-role="next-occasion">—</strong>
+      </div>
+      <div class="banner-right">
+        <span class="banner-label">Day &amp; Date</span>
+        <strong class="banner-value" data-role="next-date">—</strong>
+      </div>
+    </div>
+
+    <!-- STATUS BAR -->
+    <div class="status-bar" data-role="status">
+      <span data-role="status-text">Loading…</span>
+    </div>
+
+    <!-- NAV TABS -->
+    <nav class="tabs" aria-label="Holiday views">
+      <button class="tab active" data-role="tab" data-panel="this-month">This Month</button>
+      <button class="tab"        data-role="tab" data-panel="next-month">Next Month</button>
+      <button class="tab"        data-role="tab" data-panel="all-year">Full Year 2026</button>
+      <button class="tab"        data-role="tab" data-panel="occasions">Occasions</button>
+      <button class="tab"        data-role="tab" data-panel="dates">Dates</button>
+      <button class="tab"        data-role="tab" data-panel="days">Days</button>
+    </nav>
+
+    <!-- HOLIDAY GRID PANELS -->
+    <section class="panel active" id="this-month" data-role="panel" aria-label="Holidays this month">
+      <h3 class="panel-title">🗓 Holidays This Month</h3>
+      <div class="holiday-grid" data-role="grid-this-month"></div>
+    </section>
+
+    <section class="panel" id="next-month" data-role="panel" aria-label="Holidays next month">
+      <h3 class="panel-title">📅 Holidays Next Month</h3>
+      <div class="holiday-grid" data-role="grid-next-month"></div>
+    </section>
+
+    <section class="panel" id="all-year" data-role="panel" aria-label="All holidays 2026">
+      <h3 class="panel-title">🇧🇿 All Holidays 2026</h3>
+      <div class="holiday-grid" data-role="grid-all-year"></div>
+    </section>
+
+    <!-- LIST PANELS -->
+    <section class="panel" id="occasions" data-role="panel" aria-label="All occasions">
+      <h3 class="panel-title">🎉 All Occasions</h3>
+      <ol class="simple-list" data-role="list-occasions"></ol>
+    </section>
+
+    <section class="panel" id="dates" data-role="panel" aria-label="All dates">
+      <h3 class="panel-title">📆 All Dates</h3>
+      <ol class="simple-list" data-role="list-dates"></ol>
+    </section>
+
+    <section class="panel" id="days" data-role="panel" aria-label="All days">
+      <h3 class="panel-title">📋 All Days</h3>
+      <ol class="simple-list" data-role="list-days"></ol>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <small>CMPS2242 · University of Belize · Belize Holidays API 2026</small>
+  </footer>
+
+</body>
+</html>
